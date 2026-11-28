@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World Today — Friday 27 November 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    background: #f7f2e6;
+    color: #171717;
+  }
+  .sheet { width: 1024px; height: 1024px; padding: 16px 34px 12px; }
+
+  /* ---------- masthead ---------- */
+  .name {
+    text-align: center;
+    font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
+    font-size: 62px; line-height: 1; font-weight: 900; letter-spacing: 4px;
+  }
+  .dateline {
+    display: flex; justify-content: space-between;
+    font-size: 15px; font-weight: bold; letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 3px solid #171717;
+    margin-top: 8px; padding-top: 6px;
+  }
+  .dateline .date { color: #a11d1d; }
+  .thick { border-bottom: 5px solid #171717; padding-bottom: 7px; }
+
+  .tag {
+    font-size: 13px; font-weight: bold; letter-spacing: 2.5px;
+    color: #a11d1d; text-transform: uppercase; margin-bottom: 3px;
+  }
+  h2 {
+    font-family: Georgia, "Liberation Serif", serif;
+    font-weight: 900; line-height: 1.04;
+  }
+  p { font-size: 16px; line-height: 1.32; }
+
+  /* ---------- lead story ---------- */
+  .lead { display: flex; gap: 22px; padding: 10px 0 8px; border-bottom: 2px solid #171717; }
+  .lead-words { flex: 1 1 560px; }
+  .lead-words h2 { font-size: 38px; margin-bottom: 6px; }
+  .lead-words p { margin-bottom: 5px; }
+  .lead-art { flex: 0 0 330px; }
+
+  /* CSS scene: a tanker at sea under a grey sky, patrol jet overhead */
+  .scene {
+    width: 330px; height: 216px; position: relative; overflow: hidden;
+    background: linear-gradient(#c3ced2 0%, #9fb0b8 46%, #6d8894 46%, #41606e 100%);
+    border: 2px solid #171717;
+  }
+  .scene .cloud {
+    position: absolute; width: 110px; height: 30px; border-radius: 15px;
+    background: #e6ebec; opacity: 0.85; top: 20px; left: 26px;
+  }
+  .scene .cloud.c2 { width: 76px; height: 24px; top: 48px; left: 210px; opacity: 0.7; }
+  .scene .jet {
+    position: absolute; top: 84px; left: 196px; width: 82px; height: 8px;
+    background: #2b2b2b; border-radius: 4px;
+  }
+  .scene .jet::before {
+    content: ""; position: absolute; left: 30px; top: -7px;
+    width: 8px; height: 22px; background: #2b2b2b; border-radius: 3px;
+  }
+  .scene .jet::after {
+    content: ""; position: absolute; right: -8px; top: 1px;
+    width: 0; height: 0; border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent; border-left: 10px solid #2b2b2b;
+  }
+  .scene .hull {
+    position: absolute; bottom: 34px; left: 22px; width: 286px; height: 46px;
+    background: #8c2f26; border: 2px solid #171717;
+  }
+  .scene .hull .stripe {
+    position: absolute; left: 0; right: 0; top: 8px; height: 5px;
+    background: #e8e2d4; opacity: 0.9;
+  }
+  .scene .super {
+    position: absolute; bottom: 80px; left: 216px; width: 64px; height: 40px;
+    background: #e8e2d4; border: 2px solid #171717;
+  }
+  .scene .super .win2 {
+    position: absolute; width: 10px; height: 10px; background: #2b2b2b;
+    top: 8px; left: 10px;
+  }
+  .scene .super .win2.w2 { left: 28px; }
+  .scene .super .win2.w3 { left: 46px; }
+  .scene .funnel {
+    position: absolute; bottom: 120px; left: 232px; width: 22px; height: 30px;
+    background: #f2ede0; border: 2px solid #171717;
+  }
+  .scene .funnel .cap {
+    position: absolute; left: 0; right: 0; top: 0; height: 7px; background: #8c2f26;
+  }
+  .scene .smoke {
+    position: absolute; width: 34px; height: 34px; border-radius: 50%;
+    background: #6a6357; opacity: 0.65; bottom: 148px; left: 226px;
+  }
+  .scene .smoke.s2 { width: 24px; height: 24px; bottom: 168px; left: 246px; opacity: 0.5; }
+  .scene .sea {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+    background: #2e4a58;
+  }
+  .scene .wake {
+    position: absolute; bottom: 10px; left: 70px; width: 190px; height: 7px;
+    background: #7fa3b2; opacity: 0.8; border-radius: 4px;
+  }
+  .caption {
+    font-size: 12.5px; line-height: 1.3; color: #4a4438;
+    margin-top: 3px; font-style: italic;
+  }
+
+  /* ---------- two-column row ---------- */
+  .pair { display: flex; gap: 24px; padding: 9px 0 8px; border-bottom: 2px solid #171717; }
+  .pair .story { flex: 1 1 0; }
+  .pair .story + .story { border-left: 1px solid #8a8378; padding-left: 24px; }
+  .pair h2 { font-size: 26px; margin-bottom: 5px; }
+
+  /* ---------- three-column row ---------- */
+  .trio { display: flex; gap: 22px; padding: 9px 0 8px; border-bottom: 2px solid #171717; }
+  .trio .story { flex: 1 1 0; }
+  .trio .story + .story { border-left: 1px solid #8a8378; padding-left: 22px; }
+  .trio h2 { font-size: 21px; margin-bottom: 5px; }
+  .trio p { font-size: 15px; }
+
+  /* ---------- footer strip ---------- */
+  .brief { padding-top: 8px; }
+  .brief h3 {
+    font-size: 14px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: #a11d1d; margin-bottom: 5px;
+  }
+  .brief ul { list-style: none; }
+  .brief li {
+    font-size: 15.5px; line-height: 1.3; padding: 2px 0 2px 16px;
+    position: relative;
+  }
+  .brief li::before {
+    content: ""; position: absolute; left: 0; top: 11px;
+    width: 7px; height: 7px; background: #a11d1d; border-radius: 50%;
+  }
+  .brief b { font-weight: bold; }
+
+  .sources {
+    margin-top: 6px; padding-top: 5px;
+    border-top: 1px solid #8a8378;
+    font-size: 12.5px; color: #6a6355; text-align: center; letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="thick">
+    <div class="name">THE WORLD TODAY</div>
+    <div class="dateline">
+      <span class="date">Friday 27 November 2026</span>
+      <span>One day &middot; one page</span>
+      <span>World news in one image</span>
+    </div>
+  </div>
+
+  <div class="lead">
+    <div class="lead-words">
+      <div class="tag">Iran blockade</div>
+      <h2>US jet disables ship running Iran blockade</h2>
+      <p><b>A US military aircraft fired on the Palau-flagged tanker Pacific Archer</b> in the Gulf of Oman on Thursday after its crew tried to run the American naval blockade of Iranian ports, US Central Command said. It was at least the 15th vessel disabled since the blockade began.</p>
+      <p>Iran&rsquo;s navy chief claimed commandos had retaken two seized tankers, a claim nobody has confirmed. The standoff kept Brent crude near $98 a barrel, on track for its first weekly gain in four weeks.</p>
+    </div>
+    <div class="lead-art">
+      <div class="scene">
+        <div class="cloud"></div><div class="cloud c2"></div>
+        <div class="jet"></div>
+        <div class="smoke"></div><div class="smoke s2"></div>
+        <div class="funnel"><div class="cap"></div></div>
+        <div class="super"><div class="win2"></div><div class="win2 w2"></div><div class="win2 w3"></div></div>
+        <div class="hull"><div class="stripe"></div></div>
+        <div class="sea"></div>
+        <div class="wake"></div>
+      </div>
+      <div class="caption">A tanker in the Gulf of Oman, where the US Navy is enforcing its blockade of Iranian ports.</div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="story">
+      <div class="tag">Ukraine &middot; Washington</div>
+      <h2>Zelenskyy: &ldquo;strange&rdquo; that Trump calls Putin a friend</h2>
+      <p>Volodymyr Zelenskyy said on Friday it was <b>&ldquo;strange&rdquo; that Donald Trump calls Vladimir Putin &ldquo;my friend&rdquo;</b>, in a BBC interview in Kyiv. Trump answered that he wants a deal, not a feud. Overnight Russia launched 155 drones at Ukraine; one man was killed in Zaporizhzhia.</p>
+    </div>
+    <div class="story">
+      <div class="tag">Saudi Arabia &middot; Yemen</div>
+      <h2>Houthi strike hits Aramco refinery</h2>
+      <p>Houthi forces struck Saudi Aramco&rsquo;s <b>Jazan refinery</b> on Thursday, killing one Nepali worker and halting some operations. Pakistan and Turkey pledged support for Saudi Arabia under a defence pact that treats an attack on one member as an attack on all.</p>
+    </div>
+  </div>
+
+  <div class="trio">
+    <div class="story">
+      <div class="tag">European Union</div>
+      <h2>EU budget talks fail after 12 hours</h2>
+      <p>EU leaders failed to agree the bloc&rsquo;s <b>2028&ndash;2034 budget</b> after more than 12 hours of talks in Brussels. Twenty-four states backed a &euro;45bn loan for Ukraine in 2027; a final decision waits until December.</p>
+    </div>
+    <div class="story">
+      <div class="tag">Israel &ndash; Gaza</div>
+      <h2>Strike kills senior Hamas official</h2>
+      <p>Israeli strikes killed 10 Palestinians across Gaza on Thursday, hospital officials said, including senior Hamas official <b>Khaled Abu Nada</b> &mdash; the third senior Hamas figure killed since Tuesday.</p>
+    </div>
+    <div class="story">
+      <div class="tag">New Zealand</div>
+      <h2>Deadlocked parliament as final count lands</h2>
+      <p>New Zealand&rsquo;s final election count delivered a <b>hung parliament</b>: the ruling coalition holds 65 of 130 seats, one short of a majority, leaving the centrist Opportunity Party &mdash; new to parliament with seven seats &mdash; as decider.</p>
+    </div>
+  </div>
+
+  <div class="brief">
+    <h3>Also today</h3>
+    <ul>
+      <li><b>DR Congo:</b> Ebola outbreak passes 12,000 cases &mdash; 12,021 infections and 5,904 deaths &mdash; as fighting traps responders.</li>
+      <li><b>Karachi:</b> death toll from a building collapse rises to seven; 14 people still missing.</li>
+      <li><b>France</b> slips into technical recession as third-quarter GDP is revised down 0.2%.</li>
+      <li><b>Canada&rsquo;s top court</b> largely upholds Quebec&rsquo;s Bill 21 ban on religious symbols for public workers.</li>
+      <li><b>Kenya:</b> cult leader Paul Mackenzie convicted over the deaths of 123 followers at Shakahola.</li>
+      <li><b>Black Friday:</b> US stocks jump to their best week in more than a year; the S&amp;P 500 rose 1.6% on Friday.</li>
+    </ul>
+  </div>
+
+  <div class="sources">Compiled from AP, BBC, Reuters and UN News reports of 27 November 2026 &middot; The World Today</div>
+
+</div>
+</body>
+</html>
